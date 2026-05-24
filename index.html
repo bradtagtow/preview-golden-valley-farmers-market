@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Valley Farmers Market | Golden Valley, MN</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c96d;
+    --green: #3a6b35;
+    --green-dark: #274823;
+    --cream: #fdf9f0;
+    --text: #2b2b2b;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Source Sans 3', sans-serif; color: var(--text); background: var(--cream); }
+  h1,h2,h3 { font-family: 'Abril Fatface', serif; }
+
+  /* HEADER */
+  header {
+    background: var(--green-dark);
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 72px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,.3);
+  }
+  .logo { color: var(--gold-light); font-family: 'Abril Fatface', serif; font-size: 1.3rem; }
+  nav a {
+    color: rgba(255,255,255,.85);
+    text-decoration: none;
+    margin-left: 28px;
+    font-size: .88rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    transition: color .2s;
+  }
+  nav a:hover { color: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, var(--green-dark) 0%, var(--green) 60%, #5a9e52 100%);
+    color: var(--white);
+    padding: 90px 5% 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 50px;
+    background: var(--cream);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--green-dark);
+    padding: 5px 16px;
+    border-radius: 4px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 { font-size: clamp(2.4rem, 5.5vw, 3.8rem); line-height: 1.1; margin-bottom: 20px; }
+  .hero h1 span { color: var(--gold-light); }
+  .hero p { font-size: 1.15rem; opacity: .9; max-width: 520px; margin: 0 auto 38px; line-height: 1.7; }
+  .btn {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: .95rem;
+    letter-spacing: .5px;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+    cursor: pointer;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  .btn-gold { background: var(--gold); color: var(--green-dark); }
+  .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.65); }
+
+  /* FEATURES */
+  .features {
+    background: var(--white);
+    padding: 70px 5%;
+  }
+  .section-tag {
+    color: var(--gold);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .features h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--green-dark); margin-bottom: 14px; }
+  .features > p { line-height: 1.75; color: #555; max-width: 620px; margin-bottom: 48px; }
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+  .feature-card {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 32px 24px;
+    border-left: 5px solid var(--green);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,.09); }
+  .feature-icon { font-size: 2.2rem; margin-bottom: 14px; }
+  .feature-card h3 { font-family: 'Abril Fatface', serif; font-size: 1.15rem; color: var(--green); margin-bottom: 8px; }
+  .feature-card p { font-size: .88rem; line-height: 1.65; color: #5a5a5a; }
+
+  /* ABOUT / MISSION */
+  .mission {
+    background: var(--cream);
+    padding: 70px 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .mission h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--green-dark); margin-bottom: 16px; }
+  .mission p { line-height: 1.75; color: #4a4a4a; margin-bottom: 16px; }
+  .mission-visual {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
+    border-radius: 16px;
+    padding: 50px 36px;
+    color: var(--white);
+    text-align: center;
+  }
+  .mission-stat { margin-bottom: 30px; }
+  .mission-stat .num { font-family: 'Abril Fatface', serif; font-size: 3.5rem; line-height: 1; color: var(--gold-light); display: block; }
+  .mission-stat .lbl { font-size: .9rem; opacity: .85; margin-top: 4px; }
+  .divider { width: 60px; height: 2px; background: rgba(255,255,255,.25); margin: 0 auto 28px; }
+
+  /* CTA */
+  .cta {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+    padding: 80px 5%;
+    text-align: center;
+    color: var(--white);
+  }
+  .cta h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 16px; }
+  .cta p { opacity: .88; max-width: 480px; margin: 0 auto 36px; font-size: 1.05rem; line-height: 1.7; }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* CONTACT */
+  .contact-bar {
+    background: var(--green-dark);
+    color: var(--white);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 36px 5%;
+    text-align: center;
+  }
+  .c-item .c-label { font-size: .73rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--gold-light); font-weight: 700; margin-bottom: 5px; }
+  .c-item .c-val { font-size: .95rem; }
+  .c-item a { color: var(--white); text-decoration: none; }
+  .c-item a:hover { color: var(--gold-light); }
+
+  footer {
+    background: #111;
+    color: rgba(255,255,255,.5);
+    text-align: center;
+    padding: 22px 5%;
+    font-size: .8rem;
+  }
+
+  .preview-banner {
+    background: #1a1a1a;
+    color: #f0c040;
+    text-align: center;
+    padding: 10px;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  @media(max-width: 700px) {
+    .mission { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-banner">SITE PREVIEW — Proposed redesign for Golden Valley Farmers Market</div>
+
+<header>
+  <div class="logo">Market in the Valley</div>
+  <nav>
+    <a href="#vendors">Vendors</a>
+    <a href="#about">About</a>
+    <a href="#contact">Visit Us</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-tag">Golden Valley, MN</div>
+  <h1>Fresh Local Finds<br><span>Every Week</span></h1>
+  <p>Discover the freshest produce, artisan goods, and community spirit at the Golden Valley Farmers Market.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+    <a href="tel:+16124402648" class="btn btn-gold">Call (612) 440-2648</a>
+    <a href="#vendors" class="btn btn-outline">Meet Our Vendors</a>
+  </div>
+</div>
+
+<section id="vendors" class="features">
+  <span class="section-tag">What You'll Find</span>
+  <h2>Something for Everyone</h2>
+  <p>Our vendor lineup brings together the best local growers, food makers, and artisans in the Golden Valley area. You'll always find something new to discover.</p>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🥬</div>
+      <h3>Fresh Produce</h3>
+      <p>Locally grown vegetables, fruits, and herbs harvested at peak freshness from farms in our region.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🧺</div>
+      <h3>Artisan Goods</h3>
+      <p>Handcrafted foods, baked goods, jams, honey, and specialty products made with care.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌼</div>
+      <h3>Cut Flowers</h3>
+      <p>Seasonal blooms grown locally — perfect for brightening your home or gifting someone special.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🤝</div>
+      <h3>Community</h3>
+      <p>More than a market — a weekly gathering that connects neighbors and supports local entrepreneurs.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="mission">
+  <div class="mission-text">
+    <span class="section-tag">About Us</span>
+    <h2>Investing in Local, Every Week</h2>
+    <p>The Golden Valley Farmers Market is your weekly opportunity to invest in local farmers and makers. Every purchase you make keeps money in our community and supports the people growing your food.</p>
+    <p>Browse our vendor directory, check the market calendar, and get everything you need to plan your visit.</p>
+    <a href="tel:+16124402648" class="btn btn-gold" style="margin-top:10px;">Call (612) 440-2648</a>
+  </div>
+  <div class="mission-visual">
+    <div class="mission-stat">
+      <span class="num">4.4★</span>
+      <span class="lbl">Customer Rating</span>
+    </div>
+    <div class="divider"></div>
+    <div class="mission-stat">
+      <span class="num">21</span>
+      <span class="lbl">Google Reviews</span>
+    </div>
+    <div class="mission-stat">
+      <span class="num">7800</span>
+      <span class="lbl">Golden Valley Rd</span>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>Come to the Market</h2>
+  <p>The Golden Valley Farmers Market is ready to welcome you. Shop local, eat fresh, and support the farmers and makers who make our community great.</p>
+  <div class="cta-row">
+    <a href="tel:+16124402648" class="btn btn-gold">Call (612) 440-2648</a>
+    <a href="https://marketinthevalley.org/" class="btn btn-outline" target="_blank">Visit Our Website</a>
+  </div>
+</div>
+
+<div id="contact" class="contact-bar">
+  <div class="c-item">
+    <div class="c-label">Phone</div>
+    <div class="c-val"><a href="tel:+16124402648">(612) 440-2648</a></div>
+  </div>
+  <div class="c-item">
+    <div class="c-label">Location</div>
+    <div class="c-val">7800 Golden Valley Rd<br>Golden Valley, MN 55427</div>
+  </div>
+  <div class="c-item">
+    <div class="c-label">Website</div>
+    <div class="c-val"><a href="https://marketinthevalley.org/">marketinthevalley.org</a></div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Golden Valley Farmers Market &mdash; 7800 Golden Valley Rd, Golden Valley, MN 55427 &mdash; <a href="tel:+16124402648" style="color:#c9a84c;">(612) 440-2648</a></p>
+</footer>
+
+</body>
+</html>
